@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Шкаф для балкона · Форма</title>
+<meta name="description" content="Осмотрите шкаф в 3D, откройте дверцы и проверьте размеры. Чертежи и ведомость 25 деталей.">
+<meta name="theme-color" content="#f8f8f5"><link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="main.css"><link rel="stylesheet" href="details.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+</head>
+<body>
+<header class="bar">
+<a href="#model" class="brand"><img src="mark.svg" width="34" height="38" alt="">Форма</a>
+<nav aria-label="Разделы проекта"><a href="#model">3D-модель</a><a href="#parts">Деталировка</a><a href="#drawings">Чертежи</a></nav>
+<a class="pdf" href="drawing.pdf" download="Шкаф-1300.pdf"><i data-i="download"></i>Скачать PDF</a>
+</header>
+<main>
+<section id="model" aria-label="Модель шкафа">
+<div class="copy">
+<div class="label">Проект шкафа <span>/</span> 01</div>
+<h1>Шкаф для <br>балкона</h1>
+<div class="finish"><span class="sample"></span>Светлый дуб<span class="dot"></span>Бронза</div>
+<dl class="spec"><div><dt>Ширина</dt><dd>130 <small>см</small></dd></div><div><dt>Глубина</dt><dd>60 <small>см</small></dd></div><div><dt>Высота</dt><dd>255 <small>см</small></dd></div></dl>
+<div class="actions"><button class="primary" id="doors" disabled><i data-i="doors"></i><span>Открыть все двери</span></button>
+<button id="measure" aria-pressed="false" disabled><i data-i="ruler"></i>Размеры</button></div>
+<button id="photo"><i data-i="image"></i>В интерьере<i data-i="arrow"></i></button>
+</div>
+<div id="studio">
+<div id="scene"></div><div id="loading" role="status">Загружаем модель…</div>
+<div class="tools"><button id="reset" aria-label="Вернуть исходный вид" title="Сбросить вид" disabled><i data-i="reset"></i></button><button id="expand" aria-label="На весь экран" title="На весь экран"><i data-i="expand"></i></button></div>
+<div class="views" role="group" aria-label="Ракурс"><button data-view="angle" aria-pressed="true" disabled><i data-i="cube"></i>Объём</button><button data-view="front" aria-pressed="false" disabled>Спереди</button><button data-view="side" aria-pressed="false" disabled>Сбоку</button></div>
+<p class="hint"><i data-i="orbit"></i>Вращайте шкаф и нажимайте на дверцы</p>
+</div></section>
+<section id="docs" hidden></section>
+</main>
+<dialog id="room"><button aria-label="Закрыть" autofocus><i data-i="close"></i></button><img alt="Шкаф на балконе при дневном свете"></dialog>
+<script type="module" src="main.js"></script>
+</body></html>
+
