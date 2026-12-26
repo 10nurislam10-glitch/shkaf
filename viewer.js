@@ -129,6 +129,10 @@ function measurements(ctx, camera, w, h, dpr) {
 export async function createViewer(container, onChange = () => {}) {
   const gltf = await new GLTFLoader().loadAsync(new URL('./cabinet.glb', import.meta.url).href);
   const model = gltf.scene;
+  // Apply once to the shared oak material in linear RGB.
+  const oak = new Set();
+  model.traverse(o => { if (o.material?.name === 'WhiteOak') oak.add(o.material); });
+  for (const m of oak) m.color.multiplyScalar(1.10);
   const doors = new Map();
   const targets = new Set();
   const pickables = [];
@@ -320,3 +324,4 @@ export async function createViewer(container, onChange = () => {}) {
   draw(performance.now());
   return { toggleAll,reset,setDimensions,setView,toggleDoor };
 }
+

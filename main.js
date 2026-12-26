@@ -22,13 +22,13 @@ function full(on){
 }
 $('#expand').onclick=()=>full(!studio.classList.contains('big'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')full(false)});
-$('#photo').onclick=()=>{room.querySelector('img').src='./interior.png';room.showModal()};
+$('#photo').onclick=()=>{room.querySelector('img').src='./interior.png?v=2';room.showModal()};
 room.onclick=e=>{if(e.target===room||e.target.closest('button'))room.close()};
 function changed(ids){$('#doors span').textContent=ids.length===8?'Закрыть все двери':'Открыть все двери'}
 async function init(){
  if(started)return;started=true;
  try{
-  const {createViewer}=await import('./viewer.js');
+  const {createViewer}=await import('./viewer.js?v=2');
   viewer=await createViewer(scene,changed);
   $('#loading').hidden=true;
   all('#model button[disabled]').forEach(b=>b.disabled=false);
@@ -51,3 +51,4 @@ function route(){
  window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);route();
+
